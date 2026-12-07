@@ -28,18 +28,10 @@ export default function CtaButton({
         : "text-base px-6 py-3 gap-2.5";
 
   const colours = onNavy
-    ? "bg-white text-navy hover:bg-paper hover:shadow-lg hover:shadow-black/25"
-    : "bg-navy text-white hover:bg-navy-deep hover:shadow-lg hover:shadow-navy/30";
+    ? "bg-white text-navy hover:bg-paper"
+    : "bg-navy text-white hover:bg-navy-deep";
 
-  /* 200ms on colour + shadow, and a 1px lift on hover. Deliberately no
-     scale: the button sits inline with text on three bands and a scale
-     transform on a pill that wide reads as a wobble, not a press. */
-  const motion =
-    "transition-[background-color,box-shadow,transform] duration-200 ease-out-soft " +
-    "hover:-translate-y-px active:translate-y-0 active:duration-75 " +
-    "motion-reduce:transition-none motion-reduce:hover:translate-y-0";
-
-  const base = `inline-flex min-h-12 items-center justify-center rounded-full font-display font-bold tracking-wide uppercase cursor-pointer [touch-action:manipulation] ${motion} ${sizing} ${colours} ${className}`;
+  const base = `inline-flex min-h-12 items-center justify-center rounded-full font-display font-bold tracking-wide uppercase cursor-pointer [touch-action:manipulation] motion-safe:transition-colors motion-safe:duration-150 ${sizing} ${colours} ${className}`;
 
   return (
     <a href={cta.href} className={base}>

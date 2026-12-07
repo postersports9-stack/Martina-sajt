@@ -39,4 +39,5 @@ export const nav = [
   { label: "Теми", href: "#temi" },
   { label: "Мисија", href: "#misija" },
   { label: "Галерија", href: "#galerija" },
+  { label: "Болоња", href: "#bolonja" },
 ] as const;

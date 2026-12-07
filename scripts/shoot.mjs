@@ -87,7 +87,7 @@ try {
     await send(ws, "Page.navigate", { url }, sessionId);
     await sleep(2500);
 
-    // Scroll to the bottom and back so IntersectionObserver reveals fire, then settle.
+    // Scroll near the lower photos so the browser can load them before capture.
     await send(
       ws,
       "Runtime.evaluate",
@@ -106,7 +106,6 @@ try {
           innerWidth: window.innerWidth,
           scrollWidth: document.documentElement.scrollWidth,
           overflow: document.documentElement.scrollWidth - window.innerWidth,
-          hiddenReveals: document.querySelectorAll('[data-reveal].is-armed:not(.is-visible)').length,
           widest: (() => {
             let worst = null, max = 0;
             document.querySelectorAll('*').forEach(el => {

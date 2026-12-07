@@ -1,15 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
 
-/**
- * Every photo on the page goes through here so the optimizer settings stay in one
- * place. Static imports carry intrinsic width/height, so nothing shifts on load,
- * and Next will not upscale past a file's native 640px.
- *
- * The tile now owns an explicit aspect ratio and crops with `object-cover`.
- * Previously each photo was `h-auto`, which only looked tidy because all eleven
- * sources happen to be exactly 640x428 -- one replacement at a different ratio
- * and every grid row would have gone ragged.
- */
 interface Props {
   src: StaticImageData;
   alt: string;
@@ -30,7 +20,15 @@ export default function Photo({
   className = "",
 }: Props) {
   return (
-    <div className={`photo-frame ${ratio} ${className}`}>
+    <a
+      href={src.src}
+      data-view-photo
+      data-width={src.width}
+      data-height={src.height}
+      aria-haspopup="dialog"
+      aria-label={`Зголеми фотографија. ${alt}`}
+      className={`photo-frame block cursor-zoom-in ${ratio} ${className}`}
+    >
       <Image
         src={src}
         alt={alt}
@@ -40,6 +38,12 @@ export default function Photo({
         fill
         className="object-cover"
       />
-    </div>
+      <span
+        aria-hidden="true"
+        className="absolute right-2 bottom-2 grid size-7 place-items-center rounded-full bg-navy-deep/85 text-lg leading-none text-white"
+      >
+        +
+      </span>
+    </a>
   );
 }

@@ -37,7 +37,7 @@ export default function Footer() {
               <li>
                 <a
                   href={contact.phoneHref}
-                  className="inline-flex min-h-11 items-center text-white transition-opacity duration-200 hover:opacity-70"
+                  className="inline-flex min-h-11 items-center text-white hover:opacity-70"
                 >
                   {contact.phoneDisplay}
                 </a>
@@ -46,7 +46,7 @@ export default function Footer() {
                 <li>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="inline-flex min-h-11 items-center transition-opacity duration-200 hover:opacity-70"
+                    className="inline-flex min-h-11 items-center hover:opacity-70"
                   >
                     {contact.email}
                   </a>

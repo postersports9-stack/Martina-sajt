@@ -129,22 +129,9 @@ Headings are left-aligned and asymmetric now; only the closing CTA band (07) is 
 
 **Using instead:** 1px hairline rules as the primary divider, muted section numerals `01`–`06`, asymmetric 12-column grid, generous whitespace, near-zero drop shadows, SVG icons from Lucide at a single 1.5px stroke weight. (The logo's four-point star was tried as a divider glyph and pulled: at small sizes on a plain field it reads as the Gemini sparkle, not as brand.) The hero and closing statement are set in oversized uppercase Manrope 800.
 
-**Motion:** restrained. *(Reinstated. The zero-motion revision left every element on
-the page without a single interaction state, which was a measurable part of why the
-finished page read as inert — a two-column list of eight bold words with no hover
-response is a screenshot, not an interface.)*
-
-- 150–200ms on hover and press: CTA colour + 1px lift, nav underline growing from the
-  left, Теми row rule going navy, photo tile push-in at 600ms.
-- One fade-up per group on first scroll entry — `opacity 0→1`, `translateY 14px→0`,
-  520ms, 40–140ms stagger. Fires once, then the element is unobserved.
-- Smooth anchor scrolling.
-- **No** parallax, no counters, no page transitions, no entrance choreography.
-
-Implementation: `src/components/site-motion.tsx` — one mount, two IntersectionObservers,
-zero scroll listeners. The hidden start state is gated behind `.js` on `<html>` (set by a
-blocking inline script in the layout) so no-JS readers and the pre-hydration frame get the
-fully visible page. Everything is off under `prefers-reduced-motion`.
+**Motion.** Page content is visible on first paint. Navigation jumps directly to each
+section, and the phone buttons use a 150ms hover colour transition when reduced motion
+is off.
 
 ---
 
@@ -164,7 +151,7 @@ fully visible page. Everything is off under `prefers-reduced-motion`.
 
 | # | Section | Content | Notes |
 |---|---|---|---|
-| 0 | Sticky header | Logo + 3 anchor links + CTA button | White, 64px, hairline border, shadow on scroll (CSS keyed off `html[data-scrolled]`, driven by a 1px sentinel observer — no scroll listener) |
+| 0 | Sticky header | Logo, section links and phone button | White, 64px, hairline border |
 | 1 | Hero | Question headline (⚠️ `Дали сакате да научите нови практични вештини?` — supplied by the client directly, **not** from `за нас.docx`; §1's no-invented-copy rule still holds for everything else) + subhead + CTA | **Asymmetric 7/5 split**, left-aligned oversized uppercase, one pill CTA. `hero.jpg` sits in the right column inside an offset hairline frame, capped at 460 CSS px desktop / 560 tablet. Does not fill the viewport. The old 3-photo proof band is gone; it existed only to compensate for a photo-less hero.
 
 ⚠️ **Two bolder heroes were built and rejected. Do not re-propose them.**
@@ -174,7 +161,7 @@ fully visible page. Everything is off under `prefers-reduced-motion`.
 
 The brief that produced both was "the fold is boring". The measured complaint underneath it was real — at 1440×900 the fold ended ~290px short — but neither fix was the right one. Anything tried here should keep the photo contained and subordinate to the type.
 | 2 | Мисија / визија | Mission + vision paragraphs, distilled | Two white panels with a navy left edge, on the tinted band. Replaces the stats strip — за нас contains no figures, and none get invented. **A stats strip is still the single biggest thing missing from this page**; it needs real numbers from the client (§7). |
-| 3 | Теми | The 7 areas: лидерство, менаџмент, комуникациски вештини, продажба, личен и професионален развој, емоционална интелигенција, дигитална трансформација | Numbered editorial list, two columns, hairline rules — **not** an icon-card grid. Numerals are oversized navy ghost figures, and each row has a hover state (rule → navy, 2px shift). |
+| 3 | Теми | The 7 areas: лидерство, менаџмент, комуникациски вештини, продажба, личен и професионален развој, емоционална интелигенција, дигитална трансформација | Two-column list with large muted numerals and hairline rules. |
 | 4 | Како работиме | `Најголемата вредност не се информациите, туку нивната примена.` + interactive/case-study/practical points | Asymmetric, navy field. **Now actually built as one** — the first build shipped it white, which is what left six consecutive near-white bands with nothing to break them. |
 | 5 | Предавачи | `Работиме со искусни предавачи, докажани професионалци и експерти…` — verbatim from за нас, no names | Photos `image6`, `image9` sit here as visual support only; no claims made about them |
 | 6 | Галерија | 6 curated photos | CSS-columns masonry, three tile ratios (3:2, 4:3, 1:1), ≤600px per tile, lazy. Crops run **inward** from the 3:2 source, never outward. A uniform grid of six identical rectangles was accurate and completely flat. |
@@ -204,8 +191,7 @@ Key mechanics:
 - Self-host Manrope + Source Sans 3 woff2 with `font-display: swap`; `preload()` only
   the two above-the-fold weights. Hand-written `@font-face` rather than
   `next/font/local`, which cannot express a per-source `unicode-range`.
-- Two client components: `contact-form.tsx` and `site-motion.tsx`. The second is the
-  page's entire motion layer — two IntersectionObservers, no scroll listeners.
+- `photo-lightbox.tsx` handles opening, zooming and closing the photo viewer.
 - Colours as CSS custom properties in Tailwind's `@theme` — no raw hex in markup.
 
 Target: Lighthouse 95+ across the board, LCP < 1.5s, CLS < 0.05.

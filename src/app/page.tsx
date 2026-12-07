@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import type { StaticImageData } from "next/image";
 
 import CtaButton from "@/components/cta-button";
@@ -8,6 +7,10 @@ import Photo from "@/components/photo";
 import SectionLabel from "@/components/section-label";
 import { contact, site } from "@/lib/config";
 
+import bolognaCertificate from "@/assets/bologna/certificate.jpg";
+import bolognaRoomSign from "@/assets/bologna/room-sign.jpg";
+import bolognaMaterials from "@/assets/bologna/training-materials.jpg";
+import bolognaRoom from "@/assets/bologna/training-room.jpg";
 import heroImg from "@/assets/gallery/hero.jpg";
 import certImg from "@/assets/gallery/image6.jpg";
 import certDeskImg from "@/assets/gallery/image9.jpg";
@@ -19,14 +22,10 @@ import g7 from "@/assets/gallery/image7.jpg";
 import g10 from "@/assets/gallery/image10.jpg";
 
 /*
-  All copy below is taken from `за нас.docx`, verbatim or distilled. No names, dates,
-  venues or figures from any other source -- including details legible inside the
-  photos. Alt text stays descriptive and does not identify people or events.
-
   Layout revision -- the page used to run the same centred `label / h2 / intro`
   block seven times, which is the pattern PLAN.md section 3 explicitly listed as
   something to avoid. Headings are left-aligned and asymmetric now; only the closing
-  CTA band (07) stays centred, because a closing call to action should.
+  CTA band stays centred, because a closing call to action should.
 
   Photo budget: the gallery and Предавачи sources are still 640x428, so nothing in
   those sections renders wider than 600 CSS px and the optimizer never upscales. The
@@ -36,9 +35,7 @@ import g10 from "@/assets/gallery/image10.jpg";
   existed only because the hero had no image. Every curated photo is used exactly
   once, with no repeats anywhere on the page.
 
-  Bands: paper -> white -> paper -> navy -> paper -> white -> navy-deep.
-  The navy field at 04 is what PLAN.md section 5 always specified for Како работиме;
-  it also breaks up what was otherwise six near-white bands in a row.
+  The navy field at 04 is what PLAN.md section 5 specified for Како работиме.
 */
 
 const temi = [
@@ -89,8 +86,11 @@ const galerija: Foto[] = [
   { src: g10, alt: "Учесници потпишуваат документи на маса.", ratio: "aspect-[3/2]" },
 ];
 
-/** Stagger helper -- keeps the `as CSSProperties` cast out of the markup. */
-const delay = (ms: number) => ({ "--reveal-delay": ms + "ms" }) as CSSProperties;
+const bolognaPortraits = [
+  { src: bolognaRoomSign, alt: "Ознака на влезот во салата со логото на Skills Lab." },
+  { src: bolognaRoom, alt: "Сала за обука со подготвени места за учесниците." },
+  { src: bolognaMaterials, alt: "Тетратка и материјали за обука поставени на маса." },
+];
 
 export default function Home() {
   return (
@@ -115,7 +115,7 @@ export default function Home() {
             does. It stacks under the copy below `lg`. */}
         <section className="overflow-hidden bg-paper pt-16">
           <div className="shell grid items-center gap-x-16 gap-y-12 pt-14 pb-16 sm:pt-16 lg:grid-cols-12 lg:pt-20 lg:pb-24">
-            <div className="lg:col-span-7" data-reveal>
+            <div className="lg:col-span-7">
               <SectionLabel number="01" label={site.tagline} />
 
               {/* Shorter line than the one this replaced, so it sets larger: the
@@ -137,7 +137,7 @@ export default function Home() {
                   Или преку{" "}
                   <a
                     href={contact.viberHref}
-                    className="inline-block -my-3 py-3 font-semibold text-navy underline underline-offset-4 transition-opacity duration-200 hover:opacity-70"
+                    className="inline-block -my-3 py-3 font-semibold text-navy underline underline-offset-4 hover:opacity-70"
                   >
                     Viber
                   </a>
@@ -145,7 +145,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="lg:col-span-5" data-reveal style={delay(120)}>
+            <div className="lg:col-span-5">
               <div className="relative mx-auto max-w-[560px] lg:mx-0">
                 {/* Offset hairline rather than a drop shadow -- PLAN.md section 3
                     asks for near-zero shadows and 1px rules as the divider. */}
@@ -165,14 +165,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 02 Теми ──────────────────────────────────────────────────
-            Back to its own band. Still the numbered editorial list PLAN.md section 5
-            calls for -- not an icon-card grid. The numeral is an oversized navy ghost
-            figure and each row has a hover state, which is what a two-column list of
-            eight bold words needed to stop reading as inert. */}
+        {/* ── 02 Теми ────────────────────────────────────────────────── */}
         <section id="temi" className="scroll-mt-20 bg-white py-(--spacing-section)">
           <div className="shell">
-            <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12" data-reveal>
+            <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <SectionLabel number="02" label="Теми" />
                 <h2 className="mt-7 text-[clamp(1.8rem,3.6vw,2.6rem)] text-balance">
@@ -186,20 +182,13 @@ export default function Home() {
 
             <ul className="mt-14 grid gap-x-16 sm:grid-cols-2">
               {temi.map((tema, i) => (
-                <li
-                  key={tema}
-                  className="group border-t border-navy-200 transition-colors duration-200 hover:border-navy"
-                  data-reveal
-                  style={delay(i * 45)}
-                >
-                  <div className="flex items-center gap-5 py-6 transition-[padding] duration-200 ease-out-soft group-hover:pl-2 motion-reduce:transition-none motion-reduce:group-hover:pl-0">
-                    <span className="ghost-num w-[2ch] shrink-0 text-[1.75rem] leading-none transition-opacity duration-200 group-hover:opacity-100">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-display text-[clamp(1.05rem,2vw,1.3rem)] font-bold text-balance">
-                      {tema}
-                    </span>
-                  </div>
+                <li key={tema} className="flex items-center gap-5 border-t border-navy-200 py-6">
+                  <span className="ghost-num w-[2ch] shrink-0 text-[1.75rem] leading-none">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-display text-[clamp(1.05rem,2vw,1.3rem)] font-bold text-balance">
+                    {tema}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -212,16 +201,10 @@ export default function Home() {
             reads as a pair. Previously two untethered centred columns of grey text. */}
         <section id="misija" className="scroll-mt-20 bg-paper py-(--spacing-section)">
           <div className="shell">
-            <div data-reveal>
-              <SectionLabel number="03" label="Мисија и визија" />
-            </div>
+            <SectionLabel number="03" label="Мисија и визија" />
 
             <div className="mt-12 grid gap-6 lg:grid-cols-2">
-              <div
-                className="border-l-2 border-navy bg-white p-8 sm:p-10"
-                data-reveal
-                style={delay(60)}
-              >
+              <div className="border-l-2 border-navy bg-white p-8 sm:p-10">
                 <h2 className="text-[clamp(1.5rem,2.6vw,2rem)] text-balance">
                   Знаењето е највредната инвестиција
                 </h2>
@@ -233,11 +216,7 @@ export default function Home() {
                 </p>
               </div>
 
-              <div
-                className="border-l-2 border-navy bg-white p-8 sm:p-10"
-                data-reveal
-                style={delay(140)}
-              >
+              <div className="border-l-2 border-navy bg-white p-8 sm:p-10">
                 <h2 className="text-[clamp(1.5rem,2.6vw,2rem)] text-balance">
                   Место каде што се среќаваат луѓето и иновациите
                 </h2>
@@ -249,7 +228,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-16" data-reveal style={delay(80)}>
+            <div className="mt-16">
               <hr className="rule mx-auto max-w-[18rem]" />
               <p className="mx-auto mt-12 max-w-[54ch] text-center font-display text-[clamp(1.3rem,2.5vw,1.85rem)] leading-snug font-bold text-balance">
                 Веруваме дека секој професионалец, без разлика дали е на почетокот од својата
@@ -267,7 +246,7 @@ export default function Home() {
             one undifferentiated sheet. */}
         <section className="bg-navy py-(--spacing-section) text-white">
           <div className="shell">
-            <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12" data-reveal>
+            <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <SectionLabel number="04" label="Како работиме" onNavy />
                 <h2 className="mt-7 text-[clamp(1.8rem,3.6vw,2.6rem)] text-balance text-white">
@@ -283,12 +262,7 @@ export default function Home() {
 
             <dl className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-3">
               {pristap.map((item, i) => (
-                <div
-                  key={item.naslov}
-                  className="border-t border-white/25 pt-7"
-                  data-reveal
-                  style={delay(i * 90)}
-                >
+                <div key={item.naslov} className="border-t border-white/25 pt-7">
                   <dt>
                     <span className="block font-display text-[1.75rem] leading-none font-bold tabular-nums text-white/30">
                       {String(i + 1).padStart(2, "0")}
@@ -308,7 +282,7 @@ export default function Home() {
         <section className="bg-paper py-(--spacing-section)">
           <div className="shell">
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-              <div className="lg:col-span-6" data-reveal>
+              <div className="lg:col-span-6">
                 <SectionLabel number="05" label="Предавачи" />
                 <h2 className="mt-7 max-w-[18ch] text-[clamp(1.8rem,3.4vw,2.4rem)] text-balance">
                   Луѓе кои знаат како теоријата да ја претворат во реална примена
@@ -325,7 +299,7 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="lg:col-span-5 lg:col-start-8" data-reveal style={delay(120)}>
+              <div className="lg:col-span-5 lg:col-start-8">
                 {/* Native 3:2 both. A portrait crop cut the certificates in half
                     -- these two sources are close-ups where the subject already
                     fills the frame, so there is nothing to crop away. The second
@@ -363,7 +337,7 @@ export default function Home() {
             top-to-bottom per column, which is fine for a gallery. */}
         <section id="galerija" className="scroll-mt-20 bg-white py-(--spacing-section)">
           <div className="shell">
-            <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12" data-reveal>
+            <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <SectionLabel number="06" label="Галерија" />
                 <h2 className="mt-7 text-[clamp(1.8rem,3.6vw,2.6rem)] text-balance">
@@ -377,13 +351,8 @@ export default function Home() {
             </div>
 
             <ul className="mt-14 gap-5 sm:columns-2 lg:columns-3">
-              {galerija.map((foto, i) => (
-                <li
-                  key={foto.alt}
-                  className="mb-5 break-inside-avoid"
-                  data-reveal
-                  style={delay((i % 3) * 70)}
-                >
+              {galerija.map((foto) => (
+                <li key={foto.alt} className="mb-5 break-inside-avoid">
                   <Photo
                     src={foto.src}
                     alt={foto.alt}
@@ -394,14 +363,84 @@ export default function Home() {
               ))}
             </ul>
 
-            <p className="mx-auto mt-10 max-w-[58ch] text-center text-muted" data-reveal>
+            <p className="mx-auto mt-10 max-w-[58ch] text-center text-muted">
               Најголемото признание за нас се задоволните учесници кои си заминуваат со нова
               перспектива, нови алатки и поголема самодоверба во својата работа.
             </p>
           </div>
         </section>
 
-        {/* ── 07 Заклучна покана ──────────────────────────────────────
+        <article id="bolonja" aria-labelledby="bolonja-title" className="scroll-mt-20 bg-paper py-(--spacing-section)">
+          <div className="shell">
+            <h2
+              id="bolonja-title"
+              className="max-w-[33ch] text-[clamp(1.8rem,3.6vw,2.6rem)] text-balance"
+            >
+              Успешно реализирана обука за комуникациски и лидерски вештини во Болоња, Италија
+            </h2>
+
+            <div className="mt-8 grid items-start gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-16">
+              <div className="max-w-[68ch] space-y-5 text-muted lg:col-span-7">
+                <p className="text-lg text-ink">
+                  Во периодот од 6 до 9 ноември 2026 година, успешно ја реализиравме обуката за
+                  комуникациски и лидерски вештини во Болоња, Италија, која собра професионалци
+                  заинтересирани за личен и професионален развој, усовршување на своите компетенции
+                  и стекнување нови практични знаења.
+                </p>
+                <p>
+                  Програмата беше посветена на унапредување на клучните вештини потребни за
+                  современото професионално работење, со посебен акцент на деловната комуникација,
+                  асертивното изразување, комуникацијата со јавноста, организациската култура,
+                  лидерството, мотивацијата и тимската работа.
+                </p>
+                <p>
+                  Посебно внимание беше посветено на управувањето со конфликти, развивањето
+                  презентациски вештини и јавниот настап, како и создавањето позитивни професионални
+                  односи и подобра работна атмосфера.
+                </p>
+                <p>
+                  Преку интерактивни сесии, практични примери и размена на искуства, учесниците имаа
+                  можност да ги надградат своите знаења, да стекнат нови перспективи и да научат
+                  техники кои можат непосредно да ги применат во своето секојдневно работење.
+                </p>
+                <p>
+                  Покрај едукативниот дел, обуката претставуваше и одлична можност за воспоставување
+                  нови професионални контакти, меѓусебно поврзување и запознавање со културното и
+                  деловното опкружување на Болоња и регионот Емилија-Ромања.
+                </p>
+                <p>
+                  Зад нас оставаме уште едно успешно реализирано едукативно искуство, исполнето со
+                  нови знаења, инспирација и професионална размена.
+                </p>
+                <p>
+                  Им благодариме на сите учесници за довербата, активното учество и позитивната
+                  енергија. Продолжуваме со создавање можности за квалитетна едукација, професионално
+                  усовршување и континуиран развој.
+                </p>
+              </div>
+
+              <div className="grid w-full max-w-2xl grid-cols-3 gap-3 sm:gap-4 lg:col-span-5">
+                <Photo
+                  src={bolognaCertificate}
+                  alt="Потпишување сертификат за учество на обуката во Болоња."
+                  sizes="(min-width: 1024px) 430px, (min-width: 720px) 672px, calc(100vw - 3rem)"
+                  className="col-span-3"
+                />
+                {bolognaPortraits.map((photo) => (
+                  <Photo
+                    key={photo.src.src}
+                    src={photo.src}
+                    alt={photo.alt}
+                    ratio="aspect-[3/4]"
+                    sizes="(min-width: 1024px) 135px, (min-width: 720px) 214px, 30vw"
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </article>
+
+        {/* ── Заклучна покана ─────────────────────────────────────────
             Stays centred -- a closing call to action is the one block on the page
             that earns it. Phone number on every breakpoint, rendered as visible
             text so a desktop visitor can dial it by hand: `tel:` is a dead link in
@@ -409,24 +448,22 @@ export default function Home() {
             nothing. */}
         <section id="kontakt" className="scroll-mt-20 bg-navy py-(--spacing-section)">
           <div className="shell text-center">
-            <div data-reveal>
-              <h2 className="headline mx-auto max-w-[20ch] text-[clamp(1.9rem,4.6vw,3rem)] text-white">
-                Дали сакате обука прилагодена на вас или на вашиот тим?
-              </h2>
+            <h2 className="headline mx-auto max-w-[20ch] text-[clamp(1.9rem,4.6vw,3rem)] text-white">
+              Дали сакате обука прилагодена на вас или на вашиот тим?
+            </h2>
 
-              <p className="mx-auto mt-6 max-w-[52ch] text-lg text-balance text-white/75">
-                Јавете се и заедно ќе ги дефинираме темите, форматот и терминот што ви
-                одговараат.
-              </p>
-            </div>
+            <p className="mx-auto mt-6 max-w-[52ch] text-lg text-balance text-white/75">
+              Јавете се и заедно ќе ги дефинираме темите, форматот и терминот што ви
+              одговараат.
+            </p>
 
-            <div className="mt-11" data-reveal style={delay(80)}>
+            <div className="mt-11">
               <CtaButton size="lg" onNavy />
               <p className="mt-5 text-sm text-white/70">
                 Или преку{" "}
                 <a
                   href={contact.viberHref}
-                  className="inline-block -my-3 py-3 font-semibold text-white underline underline-offset-4 transition-opacity duration-200 hover:opacity-70"
+                  className="inline-block -my-3 py-3 font-semibold text-white underline underline-offset-4 hover:opacity-70"
                 >
                   Viber
                 </a>

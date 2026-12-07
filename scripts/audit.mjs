@@ -3,7 +3,7 @@
  *
  * Checks the things this page can realistically regress on: missing alt text,
  * heading order, touch target size at 375px, horizontal overflow, images without
- * intrinsic dimensions (CLS), stuck reveal elements, and console errors.
+ * intrinsic dimensions (CLS), and console errors.
  *
  * Usage: node scripts/audit.mjs [url]
  */
@@ -63,7 +63,6 @@ const AUDIT = `(() => {
       + ' ' + Math.round(el.getBoundingClientRect().width) + 'x'
       + Math.round(el.getBoundingClientRect().height));
   out.overflow = document.documentElement.scrollWidth - window.innerWidth;
-  out.stuckReveals = document.querySelectorAll('[data-reveal].is-armed:not(.is-visible)').length;
   out.langAttr = document.documentElement.lang;
   out.linksNoText = [...document.querySelectorAll('a')]
     .filter(a => !a.textContent.trim() && !a.getAttribute('aria-label')).length;
